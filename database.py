@@ -3,20 +3,21 @@ database.py - Módulo de conexión y operaciones CRUD con PostgreSQL
 Laboratorio CRUD Inventario - SENA ADSO
 """
 
+import os
 import psycopg2
-from psycopg2 import sql, Error
+from psycopg2 import Error
 
 
 # ============================================================
 # CONFIGURACIÓN DE CONEXIÓN
 # ============================================================
-# Modifica estos valores según tu entorno local de PostgreSQL
+# Usa variables de entorno si están definidas (Docker/producción) o valores locales
 DB_CONFIG = {
-    "host": "localhost",
-    "port": "5433",
-    "database": "inventario_db",
-    "user": "postgres",
-    "password": "1234"
+    "host": os.getenv("DB_HOST", "localhost"),
+    "port": os.getenv("DB_PORT", "5433"),
+    "database": os.getenv("DB_NAME", "inventario_db"),
+    "user": os.getenv("DB_USER", "postgres"),
+    "password": os.getenv("DB_PASSWORD", "1234"),
 }
 
 
