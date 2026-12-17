@@ -1,6 +1,6 @@
 # Sistema de Inventario — CRUD (Python + Streamlit)
 
-Aplicación web de escritorio/navegador para gestionar un inventario de productos con operaciones CRUD completas conectadas a PostgreSQL.
+Aplicación web para gestionar un inventario de productos con operaciones CRUD completas conectadas a PostgreSQL.
 
 ## Stack Tecnológico
 
@@ -17,13 +17,14 @@ Aplicación web de escritorio/navegador para gestionar un inventario de producto
 
 ## Ejecución local
 
-1. Crea y activa un entorno virtual e instala dependencias:
+1. Crea y activa un entorno virtual e instala las dependencias:
    ```bash
    python -m venv venv
-   pip install streamlit psycopg2-binary
+   pip install -r requirements.txt
    ```
-2. Ajusta `DB_CONFIG` en `database.py` con los datos de tu servidor PostgreSQL y asegúrate de tener la base de datos `inventario_db` y la tabla `productos`.
-3. Ejecuta la aplicación:
+2. Crea la base de datos `inventario_db` en PostgreSQL y ejecuta `schema.sql` para crear la tabla `productos`.
+3. Ajusta `DB_CONFIG` en `database.py` con las credenciales de tu servidor PostgreSQL.
+4. Ejecuta la aplicación:
    ```bash
    streamlit run app.py
    ```

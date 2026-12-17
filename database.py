@@ -137,7 +137,7 @@ def eliminar_producto(producto_id):
         return False
     try:
         cursor = conexion.cursor()
-        cursor.execute("DELETE FROM streamlit.productos WHERE id = %s;", (producto_id,))
+        cursor.execute("DELETE FROM productos WHERE id = %s;", (producto_id,))
         conexion.commit()
         return True
     except Error as e:
